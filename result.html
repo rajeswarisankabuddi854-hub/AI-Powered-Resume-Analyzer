@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Resume Analysis Results</title>
+        <link rel="stylesheet"
+        href="{{url_for('static',filename='style.css')}}">
+    </head>
+    <body>
+        <div class="results-container">
+            <h1>Resume Analysis Dashboard</h1>
+            <div class="results-card">
+                <h2>Job Match Score</h2>
+                <div class="score-circle" style="--score:
+                   {{match_percentage}}%">
+                   
+                <div class="score-circle-inner">
+                    <span>{{match_percentage}}%</span>
+                    <small>Match score</small>
+                    </div>
+                </div>
+                <div class="results-section">
+                    <h2>AI Generated Resume summary</h2>
+                    <p>{{resume_summary}}</p>
+                    </div>
+                <div class="results-section">
+                    <h2>Resume Improvement Suggestions</h2>
+                    <ul>
+                        {% for suggestions in resume_suggestions %}
+                        <li>{{suggestions}}</li>
+                        {% endfor %}
+                    </ul>
+                    </div>
+                <div class="results-section">
+                    <h2>Personalized Skill Development Plan</h2>
+                    <ul>
+                        {% for plan in skill_plan %}
+                        <li>{{plan}}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="results-section">
+                    <h2>Resume section Analysis</h2>
+                    <ul>
+                        {% for section,status in section_results.items()%}
+                        <li>
+                            <strong>{{section}}:</strong>
+                            {% if status|lower == 'present'%}
+                            <span style="color:green;">present ✅ </span>
+                            {% else %}
+                            <span style="color:red;">Missing ❌</span>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+    
+                <div class="summary-cards">
+                <div class="summary-card extracted">
+                    <h2>{{resume_skills|length}}</h2>
+                    <p>Extracteed skills</p>
+                </div>
+                <div class="summary-card matched">
+                    <h2>{{matched_skills|length}}</h2>
+                    <p>Matching skills</p>
+                </div>
+                <div class="summary-card missing">
+                    <h2>{{missing_skills|length}}</h2>
+                    <p>Missing skills</p>
+                </div>
+                <div class="results-section ats-card">
+                    <h2>ATS Compatability Score</h2>
+                    <div class="score-circle ats-circle"
+                    style="--score:{{ats_score}}%;">
+                    <div class="score-circle-inner">
+                        <span>{{ats_score}}%</span>
+                        <small>ATS Score</small>
+                        </div>
+                    </div>    
+                    <p>Resume ATS Readiness</p>
+                    </div>
+                    <div class="results-section
+                    ats-recommendations">
+                    <h2>ATS Improvement Recommendations</h2>
+                    <ul>
+                        {% for recommendation in ats_recommendations or []%}
+                          <li>{{recommendation}}</li>
+                          {% endfor %}
+                    </ul>
+                    </div>
+                
+                <div class="results-section">
+                <h2>Extracted Resume Skills</h2>
+                <ul class="skill-list">
+                    {% for skill in resume_skills %}
+                    <li>{{skill}}</li>
+                    {% endfor %}
+                </ul>
+                </div>
+                <div class="results-section">
+                <h2>Matching skills</h2>
+                <ul class="skill-list matched-list">
+                    {% for skill in matched_skills %}
+                    <li>{{skill}}</li>
+                    {% endfor %}
+                </ul>
+                </div>
+                <div class="results-section">
+                <h2>Missing skills</h2>
+                <ul class="skill-list missing-list">
+                    {% for skill in missing_skills %}
+                    <li>{{skill}}</li>
+                    {% endfor %}
+                </ul>
+                </div>
+                </div>
+            </div>
+            <div class="results-section">
+                <h2>Resume strengths</h2>
+                <ul>
+                    {% for item in strengths %}
+                    <li>{{item}}</li>
+                    {% else %}
+                    <li>No strengths identified yet.</li>
+                    {% endfor %}
+                </ul>
+              </div>  
+            <div class="results-section">
+                <h2>Areas to improve</h2>
+                {% if improvements %}
+                <ul>
+                    {% for item in improvements %}
+                    <li>{{item}}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>No major improvements needed .Great job!</p>
+                {% endif %}
+                </div>
+            <div class="results-section">
+                <h2>suggestions to improve</h2>
+                {% if missing_skills %}
+                <ul>
+                    {% for skill in missing_skills %}
+                    <li>Learn {{skill}} to improve your job match score</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Great! Your Resume matches all required skills</p>
+                {% endif %}
+            </div>
+            <div class="back-home">
+                <a href="/download_report">Download Analysis Report(PDF)</a>
+            </div>
+            <div class="back-home">
+                <a href="/">Analyze another Resume</a>
+            </div>
+        
+
+
+    </body>
+</html>
