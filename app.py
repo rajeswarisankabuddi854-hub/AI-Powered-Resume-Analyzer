@@ -9,7 +9,7 @@ from reportlab.pdfgen import canvas
 
 
 app=Flask(__name__)
-app.config["UPLOAD_FOLDER"]=UPLOAD_FOLDER
+app.config["UPLOAD_FOLDER"]='uploads'
 os.makedirs(app.config['UPLOAD_FOLDER'],exist_ok=True)
 app.secret_key="resume_analyzer_secret_key"
 def generate_pdf(match_percentage,resume_skills,matched_skills,missing_skills,strenghts,improvements):
