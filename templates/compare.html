@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Resume Version Comparision</title>
+        <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    </head>
+    <body>
+        <div class="container">
+            <div class="results-section">
+                <h1>Resume Version Comparision</h1>
+                <p>Upload two resume versions to identify improvements.</p>
+                <form action="/compare" method="POST" enctype="multipart/form-data">
+                    <label>Previous Resume(PDF)</label>
+                    <input type="file" name="old_resume" accept=".pdf" required>
+                    <br><br>
+                    <label>Updated Resume(PDF)</label>
+                    <input type="file" name="new_resume" accept=".pdf" required>
+                    <br><br>
+                    <button type="submit">Compare Resumes</button>
+                    
+                </form>
+                <br>
+                <a href="/">Back to home</a>
+            </div>
+        </div>
+
+    </body>
+</html>
